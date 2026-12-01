@@ -1,0 +1,15 @@
+INSURER REPAIR REFERRAL
+Insurer: Demo Auto Insurance Co.
+Policy: DA-77120
+Claim: 2026-114578
+Adjuster: M. Placeholder
+Customer: John Smith
+Phone: 999 000 0002
+Email:
+Make: Volkswagen
+Model: Jetta
+Year: 2019
+Color: White
+Plates: ABC-1234
+VIN:
+Mileage: 61200

@@ -1,0 +1,15 @@
+INSURER REPAIR REFERRAL
+Insurer: Sample Mutual Insurance
+Policy: POL-48213-77
+Claim: CLM-2026-009341
+Adjuster: R. Example
+Customer: Jane Doe
+Phone: +52 999 000 0001
+Email: jane.doe@example.com
+Make: Nissan
+Model: Versa
+Year: 2022
+Color: Gray
+Plates: YUC-000-A
+VIN: 3N1CN8AE0NL000000
+Mileage: 38,450 km
