@@ -5,7 +5,7 @@ LLM for extraction. This prototype parses the text layer with simple rules so
 it runs offline, and flags anything missing or suspicious for human review.
 """
 import re
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 
 FIELDS = {
     "insurer": "Insurer",

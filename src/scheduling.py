@@ -1,5 +1,5 @@
 """Appointment slots inside business hours with a daily intake cap."""
-from datetime import datetime, timedelta, time
+from datetime import datetime, time, timedelta
 
 OPEN = time(9, 0)
 CLOSE = time(17, 0)
