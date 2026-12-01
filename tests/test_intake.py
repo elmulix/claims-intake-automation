@@ -38,3 +38,20 @@ def test_funnel_counts_cumulative_stages():
     assert tracker.funnel(rows) == {
         "received": 2, "contacted": 1, "appointment_booked": 1, "vehicle_in": 0,
     }
+
+
+def test_message_uses_first_name_and_claim():
+    from src import messaging
+    ref = intake.parse_referral((SAMPLES / "referral_001.txt").read_text())
+    text = messaging.render(messaging.FIRST_CONTACT, ref, "https://example.com/book")
+    assert text.startswith("Hello Jane")
+    assert "CLM-2026-009341" in text
+
+
+def test_tracker_roundtrip_and_upsert(tmp_path):
+    path = tmp_path / "tracker.csv"
+    rows = tracker.upsert([], {"claim": "A1", "status": "received"})
+    rows = tracker.upsert(rows, {"claim": "A1", "status": "contacted"})
+    tracker.save(path, rows)
+    loaded = tracker.load(path)
+    assert len(loaded) == 1 and loaded[0]["status"] == "contacted"
