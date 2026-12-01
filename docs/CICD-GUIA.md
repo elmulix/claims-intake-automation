@@ -41,6 +41,16 @@ flowchart LR
 - **`concurrency:`** cancela ejecuciones viejas de la misma rama cuando llega un cambio nuevo.
 - **`secrets.GITHUB_TOKEN`** es un token temporal que GitHub crea en cada ejecución; no hay que guardar contraseñas.
 
+## Caso real: la primera ejecución falló
+
+La primera vez que corrió este pipeline, `lint` y `test` pasaron, pero `build` falló al ejecutar la imagen:
+
+```
+PermissionError: [Errno 13] Permission denied: '/app/output'
+```
+
+El contenedor corre con un usuario sin privilegios (`appuser`), una buena práctica de seguridad, pero la carpeta `/app` pertenecía a `root`. La corrección fue una línea en el `Dockerfile` (`chown appuser:appuser /app`). Es justo el tipo de error que las pruebas unitarias no detectan y que el pipeline atrapa antes de llegar a producción. Revisa el historial de commits y la pestaña **Actions** para ver la ejecución fallida y la corrección.
+
 ## Práctica guiada
 
 ### 1. Prepara tu copia
