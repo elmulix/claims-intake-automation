@@ -73,6 +73,8 @@ python main.py          # runs the pipeline on samples/ and writes output/tracke
 python -m pytest -q     # runs the tests
 ```
 
+Every push runs lint, tests on Python 3.11–3.13 with a coverage gate, and a container build; version tags (`v*`) publish the image to GitHub Container Registry and create a release. A step-by-step classroom guide in Spanish is in [`docs/CICD-GUIA.md`](docs/CICD-GUIA.md).
+
 In production, the text parser in `src/intake.py` is replaced by an LLM extraction step over the PDF, and each module maps to an n8n workflow (mailbox trigger, Google Sheets, WhatsApp Cloud API, booking tool).
 
 ## Author
